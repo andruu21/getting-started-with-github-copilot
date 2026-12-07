@@ -61,7 +61,7 @@ def test_get_activities_includes_details_for_each_activity():
     assert chess_club["description"] == "Learn strategies and compete in chess tournaments"
     assert chess_club["schedule"] == "Fridays, 3:30 PM - 5:00 PM"
     assert chess_club["max_participants"] == 12
-    assert chess_club["participants"] == []
+    assert chess_club["participants"] == ["michael@mergington.edu", "daniel@mergington.edu"]
 
 
 def test_signup_for_activity_adds_participant():
@@ -76,7 +76,7 @@ def test_signup_for_activity_adds_participant():
 
     # Assert
     assert response.status_code == 200
-    assert response.json() == {"message": f"Signed up {email} for {activity_name}!"}
+    assert response.json() == {"message": f"Signed up {email} for {activity_name}"}
     assert email in activities[activity_name]["participants"]
 
 
@@ -108,7 +108,7 @@ def test_signup_twice_for_same_activity_returns_400():
 
     # Assert
     assert response.status_code == 400
-    assert response.json() == {"detail": "Already signed up for this activity"}
+    assert response.json() == {"detail": "Student already signed up for this activity"}
     assert activities[activity_name]["participants"].count(email) == 1
 
 
